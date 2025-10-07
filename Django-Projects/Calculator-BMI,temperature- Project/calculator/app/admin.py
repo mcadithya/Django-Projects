@@ -1,7 +1,0 @@
-from django.contrib import admin
-from . import models
-# Register your models here.
-
-admin.site.register(models.FeedBack)
-
-admin.site.register(models.Consultation)

@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+
+{% block main %}
+    <!-- Calculator Section -->
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="mb-0">Calculator</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <input type="text" id="display" class="form-control mb-3 text-end" readonly
+                                value="{{result}}" name="operation">
+
+                            <div class="row g-2">
+                                <div class="col-3"><button class="btn btn-secondary w-100" onclick="clearDisplay()"
+                                        type="button">C</button></div>
+                                <div class="col-3"><button class="btn btn-warning w-100" onclick="appendOp('/')"
+                                        type="button">÷</button></div>
+                                <div class="col-3"><button class="btn btn-warning w-100" onclick="appendOp('*')"
+                                        type="button">×</button></div>
+                                <div class="col-3"><button class="btn btn-danger w-100" onclick="deleteLast()"
+                                        type="button">⌫</button></div>
+
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('7')"
+                                        type="button">7</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('8')"
+                                        type="button">8</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('9')"
+                                        type="button">9</button></div>
+                                <div class="col-3"><button class="btn btn-warning w-100" onclick="appendOp('-')"
+                                        type="button">−</button></div>
+
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('4')"
+                                        type="button">4</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('5')"
+                                        type="button">5</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('6')"
+                                        type="button">6</button></div>
+                                <div class="col-3"><button class="btn btn-warning w-100" onclick="appendOp('+')"
+                                        type="button">+</button></div>
+
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('1')"
+                                        type="button">1</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('2')"
+                                        type="button">2</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('3')"
+                                        type="button">3</button></div>
+                                <div class="col-3" rowspan="2"><button class="btn btn-success w-100 h-100"
+                                        type='submit'>=</button></div>
+
+                                <div class="col-6"><button class="btn btn-light w-100" onclick="appendNum('0')"
+                                        type="button">0</button></div>
+                                <div class="col-3"><button class="btn btn-light w-100" onclick="appendNum('.')"
+                                        type="button">.</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+
+    <script>
+        const display = document.getElementById('display');
+
+        function appendNum(num) {
+            if (display.value === '0') display.value = '';
+            display.value += num;
+        }
+
+        function appendOp(op) {
+            display.value += ' ' + op + ' ';
+        }
+
+        function clearDisplay() {
+            display.value = '0';
+        }
+
+        function deleteLast() {
+            display.value = display.value.trim();
+            if (display.value.length > 1) {
+                display.value = display.value.slice(0, -1);
+            } else {
+                display.value = '0';
+            }
+        }
+
+    </script>
+
+    {% endblock %}

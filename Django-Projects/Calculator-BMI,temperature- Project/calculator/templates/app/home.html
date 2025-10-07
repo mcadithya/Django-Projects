@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block main %}
+<!-- Hero Section -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-3">Welcome to My Tools</h1>
+    <p class="lead mb-4">
+      A simple collection of everyday tools — from health calculators to handy converters.
+    </p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<div class="row text-center g-4">
+
+  <!-- General Calculator -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="feature-icon mb-3">🧮</div>
+        <h5 class="card-title">Calculator</h5>
+        <p class="card-text">
+          Perform quick and accurate mathematical calculations with our built-in calculator.
+        </p>
+        <a href="{% url 'calculator' %}" class="btn btn-warning text-white">Go to Calculator</a>
+      </div>
+    </div>
+  </div>
+  <!-- BMI Calculator -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="feature-icon mb-3">⚖️</div>
+        <h5 class="card-title">BMI Calculator</h5>
+        <p class="card-text">
+          Calculate your Body Mass Index instantly and understand your fitness level.
+        </p>
+        <a href="{% url 'bmi' %}" class="btn btn-primary">Go to BMI</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Temperature Converter -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="feature-icon mb-3">🌡️</div>
+        <h5 class="card-title">Temperature Converter</h5>
+        <p class="card-text">
+          Convert temperatures easily between Celsius, Fahrenheit, and Kelvin.
+        </p>
+        <a href="{% url 'tempareture' %}" class="btn btn-success">Go to Converter</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

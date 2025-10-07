@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">BMI Calculator</h4>
+        </div>
+
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="weight" class="form-label fw-semibold">Weight (Kg)</label>
+              <input type="text"
+                     class="form-control"
+                     id="weight"
+                     name="weight"
+                     placeholder="Enter your weight in Kg"
+                     required
+                     value="{{ weight }}">
+            </div>
+
+            <div class="mb-3">
+              <label for="height" class="form-label fw-semibold">Height (cm)</label>
+              <input type="text"
+                     class="form-control"
+                     id="height"
+                     name="height"
+                     placeholder="Enter your height in cm"
+                     required
+                     value="{{ height }}">
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <button type="submit" class="btn btn-primary px-5">Calculate</button>
+            </div>
+          </form>
+
+          {% if bmi %}
+          <hr class="my-4">
+          <div class="text-center">
+            <div class="alert alert-info d-inline-block px-4 py-3">
+              <h5 class="mb-1">Your BMI Result</h5>
+              <p class="mb-0 fs-5">
+                <strong>BMI:</strong> 
+                <span class="badge bg-primary fs-6">{{ bmi }}</span>
+              </p>
+              <p class="mb-0 fs-5 mt-2">
+                <strong>Status:</strong> 
+                <span class="badge 
+                  {% if status == 'Underweight' %}bg-warning text-dark
+                  {% elif status == 'Normal' %}bg-success
+                  {% elif status == 'Overweight' %}bg-danger
+                  {% else %}bg-secondary{% endif %} 
+                  fs-6">
+                  {{ status }}
+                </span>
+              </p>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

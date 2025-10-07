@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block main %}
+
+<main class="container py-5">
+    <div class = 'row justify-content-center'>
+      <div class="col-md-6">
+        <div class="card shadow-lg rounded-3">
+          <div class="card-body">
+            <h3 class="card-title text-center mb-4">Temperature Converter</h3>
+            <form method="post">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label for="tempInput" class="form-label">Enter Temperature</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="tempInput" 
+                  name="tempareture" 
+                  placeholder="Enter value" 
+                  required
+                  value="{{ temp }}">
+              </div>
+
+              <div class="mb-3">
+                <label for="unitSelect" class="form-label">Select Unit</label>
+                <select id="unitSelect" class="form-select" name="unit" required>
+                  <option value="celsius" {% if request.POST.unit == 'celsius' %}selected{% endif %}>Celsius (°C)</option>
+                  <option value="fahrenheit" {% if request.POST.unit == 'fahrenheit' %}selected{% endif %}>Fahrenheit (°F)</option>
+                  <option value="kelvin" {% if request.POST.unit == 'kelvin' %}selected{% endif %}>Kelvin (K)</option>
+                </select>
+              </div>
+
+              <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">Convert</button>
+              </div>
+            </form>
+
+              <div class="alert alert-info text-center">
+                <strong>Results:</strong><br>
+                Celsius: {{ celsius }} °C<br>
+                Fahrenheit: {{ fahrenheit }} °F<br>
+                Kelvin: {{ kelvin }} K
+              </div>
+
+          </div>
+        </div>
+      </div>
+</div>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}
